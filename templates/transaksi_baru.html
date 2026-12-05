@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block judul %}Transaksi baru{% endblock %}
+{% block isi %}
+<header class="kepala"><h1>Transaksi baru</h1></header>
+
+{% if not pelanggan %}
+  <p class="kosong">Belum ada pelanggan. <a class="tautan" href="{{ url_for('pelanggan') }}">Tambah pelanggan</a> dulu sebelum membuat transaksi.</p>
+{% elif not layanan %}
+  <p class="kosong">Belum ada layanan. <a class="tautan" href="{{ url_for('layanan') }}">Tambah layanan</a> dulu sebelum membuat transaksi.</p>
+{% else %}
+<form class="formulir lebar" method="post">
+  <label>Pelanggan
+    <select name="id_pelanggan" required>
+      <option value="" disabled selected>Pilih pelanggan</option>
+      {% for p in pelanggan %}<option value="{{ p.id_pelanggan }}">{{ p.nama }} ({{ p.no_hp }})</option>{% endfor %}
+    </select>
+  </label>
+
+  <fieldset>
+    <legend>Layanan yang dipesan</legend>
+    <div id="baris-wadah"></div>
+    <button type="button" class="tombol kecil" id="tambah-baris">Tambah layanan</button>
+  </fieldset>
+
+  <div class="total">
+    <div>
+      <span>Total bayar</span>
+      <small id="selesai" class="petunjuk"></small>
+    </div>
+    <strong id="total">Rp0</strong>
+  </div>
+
+  <button class="tombol" type="submit">Simpan transaksi</button>
+</form>
+
+<template id="tpl-baris">
+  <div class="baris-item">
+    <select name="id_layanan" aria-label="Layanan" required>
+      <option value="" disabled selected>Pilih layanan</option>
+      {% for l in layanan %}
+        <option value="{{ l.id_layanan }}" data-harga="{{ l.harga_per_kg_atau_pcs }}" data-satuan="{{ l.satuan }}"
+                data-jenis="{{ l.jenis_layanan }}" data-estimasi="{{ l.estimasi_hari }}">{{ l.nama_layanan }} - {{ l.harga_per_kg_atau_pcs|rupiah }}/{{ l.satuan }}</option>
+      {% endfor %}
+    </select>
+    <label class="jumlah-kolom">
+      <input type="number" name="jumlah" min="0.1" step="0.1" inputmode="decimal" placeholder="Jumlah" aria-label="Jumlah" required>
+      <span class="satuan petunjuk"></span>
+    </label>
+    <span class="sub">Rp0</span>
+    <button type="button" class="hapus-baris" aria-label="Hapus baris layanan">Hapus</button>
+  </div>
+</template>
+{% endif %}
+{% endblock %}

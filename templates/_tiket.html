@@ -1,0 +1,28 @@
+{% macro tiket(t) %}
+<article class="tiket s-{{ t.status_laundry }}">
+  <div class="stub">
+    <span class="kode">{{ t.nota_id }}</span>
+    <span class="tgl">{{ t.tanggal_masuk|tgl }}</span>
+  </div>
+  <div class="badan">
+    <div class="atas">
+      <h3><a href="{{ url_for('transaksi_detail', id_transaksi=t.id_transaksi) }}">{{ t.pelanggan }}</a></h3>
+      <span class="lencana">{{ STATUS_LABEL[t.status_laundry] }}</span>
+    </div>
+    <p class="rincian">{{ t.ringkasan }}</p>
+    <ol class="alur" aria-label="Tahap cucian">
+      {% for s in STATUS_URUTAN %}
+        <li class="{{ 'lewat' if loop.index0 <= t.langkah }}{{ ' kini' if loop.index0 == t.langkah }}" title="{{ STATUS_LABEL[s] }}"></li>
+      {% endfor %}
+    </ol>
+    <div class="bawah">
+      <div class="penanda">
+        <strong>{{ t.total_biaya|rupiah }}</strong>
+        <span class="lencana bayar {{ t.status_pembayaran }}">{{ BAYAR_LABEL[t.status_pembayaran] }}</span>
+        {% if t.terlambat %}<span class="lencana telat">Terlambat</span>{% endif %}
+      </div>
+      <a class="tombol kecil" href="{{ url_for('transaksi_detail', id_transaksi=t.id_transaksi) }}">Lihat detail</a>
+    </div>
+  </div>
+</article>
+{% endmacro %}

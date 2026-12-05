@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block judul %}Layanan{% endblock %}
+{% block isi %}
+{% set v = isian or edit or {} %}
+<header class="kepala"><h1>Layanan dan harga</h1></header>
+
+<div class="dua-kolom">
+  <form class="formulir" method="post" action="{{ url_for('layanan') }}">
+    <h2>{{ 'Ubah layanan' if edit else 'Tambah layanan' }}</h2>
+    {% if edit %}<input type="hidden" name="id_layanan" value="{{ edit.id_layanan }}">{% endif %}
+    <label>Nama layanan
+      <input type="text" name="nama_layanan" value="{{ v.get('nama_layanan', '') }}" required>
+    </label>
+    <label>Jenis layanan
+      <select name="jenis_layanan" required>
+        <option value="Kiloan" {{ 'selected' if v.get('jenis_layanan', 'Kiloan') == 'Kiloan' }}>Kiloan (per kg)</option>
+        <option value="Satuan" {{ 'selected' if v.get('jenis_layanan') == 'Satuan' }}>Satuan (per pcs)</option>
+      </select>
+    </label>
+    <label>Harga per kg atau pcs (Rp)
+      <input type="number" name="harga_per_kg_atau_pcs" min="1" step="500" value="{{ v.get('harga_per_kg_atau_pcs', '') }}" required>
+    </label>
+    <label>Estimasi selesai (hari)
+      <input type="number" name="estimasi_hari" min="1" value="{{ v.get('estimasi_hari', '') }}" required>
+    </label>
+    <button class="tombol" type="submit">{{ 'Simpan perubahan' if edit else 'Simpan layanan' }}</button>
+    {% if edit %}<a class="tautan" href="{{ url_for('layanan') }}">Batal mengubah</a>{% endif %}
+  </form>
+
+  <div class="gulir">
+    <table>
+      <thead><tr><th>Layanan</th><th>Harga</th><th>Estimasi</th><th></th></tr></thead>
+      <tbody>
+        {% for l in daftar %}
+          <tr>
+            <td>{{ l.nama_layanan }}<br><span class="petunjuk">{{ l.jenis_layanan }}</span></td>
+            <td>{{ l.harga_per_kg_atau_pcs|rupiah }} per {{ l.satuan }}</td>
+            <td>{{ l.estimasi_hari }} hari</td>
+            <td class="aksi-baris">
+              <a class="tautan" href="{{ url_for('layanan', ubah=l.id_layanan) }}">Ubah</a>
+              <form method="post" action="{{ url_for('layanan_hapus', id_layanan=l.id_layanan) }}"
+                    data-konfirmasi="Hapus layanan {{ l.nama_layanan }}?">
+                <button class="hapus-teks" type="submit">Hapus</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="kosong">Belum ada layanan. Tambahkan layanan pertama lewat formulir.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

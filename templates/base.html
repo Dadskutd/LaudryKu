@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block judul %}Beranda{% endblock %} - The Laundry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block kelas %}{% endblock %}">
+  {% set ep = request.endpoint or '' %}
+  {% block samping %}
+  <aside class="samping">
+    <a class="merek" href="{{ url_for('dashboard') }}">The Laundry</a>
+    <nav>
+      <a href="{{ url_for('dashboard') }}" class="{{ 'aktif' if ep == 'dashboard' }}">Beranda</a>
+      <a href="{{ url_for('transaksi') }}" class="{{ 'aktif' if ep in ('transaksi', 'transaksi_detail') }}">Transaksi</a>
+      <a href="{{ url_for('transaksi_baru') }}" class="{{ 'aktif' if ep == 'transaksi_baru' }}">Transaksi baru</a>
+      <a href="{{ url_for('pelanggan') }}" class="{{ 'aktif' if ep == 'pelanggan' }}">Pelanggan</a>
+      <a href="{{ url_for('layanan') }}" class="{{ 'aktif' if ep == 'layanan' }}">Layanan</a>
+    </nav>
+    <form class="akun" method="post" action="{{ url_for('logout') }}">
+      <span>{{ session.petugas.nama }}</span>
+      <button type="submit">Keluar</button>
+    </form>
+  </aside>
+  {% endblock %}
+
+  <main class="konten">
+    {% with pesan = get_flashed_messages(with_categories=true) %}
+      {% for kategori, teks in pesan %}
+        <div class="notif {{ kategori }} tanpa-cetak" role="status">{{ teks }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block isi %}{% endblock %}
+  </main>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

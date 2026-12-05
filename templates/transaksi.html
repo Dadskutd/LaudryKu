@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% from "_tiket.html" import tiket %}
+{% block judul %}Transaksi{% endblock %}
+{% block isi %}
+<header class="kepala">
+  <h1>Transaksi</h1>
+  <a class="tombol" href="{{ url_for('transaksi_baru') }}">Buat transaksi</a>
+</header>
+
+<form class="cari" method="get">
+  <input type="search" name="q" value="{{ kata }}" placeholder="Cari nomor nota atau nama pelanggan" aria-label="Cari transaksi">
+  {% if saring %}<input type="hidden" name="saring" value="{{ saring }}">{% endif %}
+  <button class="tombol" type="submit">Cari</button>
+</form>
+
+<nav class="saring" aria-label="Saring transaksi">
+  <a href="{{ url_for('transaksi', q=kata or None) }}" class="{{ 'aktif' if not saring }}">Semua</a>
+  {% for s in STATUS_URUTAN %}
+    <a href="{{ url_for('transaksi', saring=s, q=kata or None) }}" class="{{ 'aktif' if saring == s }}">{{ STATUS_LABEL[s] }}</a>
+  {% endfor %}
+  <a href="{{ url_for('transaksi', saring='belum_lunas', q=kata or None) }}" class="{{ 'aktif' if saring == 'belum_lunas' }}">Belum lunas</a>
+  <a href="{{ url_for('transaksi', saring='terlambat', q=kata or None) }}" class="{{ 'aktif' if saring == 'terlambat' }}">Terlambat</a>
+</nav>
+
+<div class="daftar-tiket">
+  {% for t in daftar %}{{ tiket(t) }}
+  {% else %}
+    <p class="kosong">Tidak ada transaksi yang cocok. Ubah kata kunci atau pilih filter lain.</p>
+  {% endfor %}
+</div>
+{% endblock %}

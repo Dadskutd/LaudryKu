@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block judul %}Struk {{ t.nota_id }}{% endblock %}
+{% block kelas %}polos struk-halaman{% endblock %}
+{% block samping %}{% endblock %}
+{% block isi %}
+<div class="struk">
+  <header>
+    <h1>The Laundry</h1>
+    <p>Struk pembayaran</p>
+  </header>
+  <dl>
+    <dt>Nota</dt><dd>{{ t.nota_id }}</dd>
+    <dt>Tanggal masuk</dt><dd>{{ t.tanggal_masuk|tgl }}</dd>
+    <dt>Estimasi selesai</dt><dd>{{ t.tanggal_selesai|tgl }}</dd>
+    <dt>Pelanggan</dt><dd>{{ t.pelanggan }}</dd>
+    <dt>Petugas</dt><dd>{{ t.petugas }}</dd>
+  </dl>
+  <table>
+    {% for d in t.detail %}
+      <tr><td colspan="2">{{ d.nama_layanan }}</td></tr>
+      <tr class="rinci"><td>{{ '%g' % d.berat_atau_jumlah }} {{ d.satuan }} x {{ d.harga|rupiah }}</td><td class="kanan">{{ d.subtotal|rupiah }}</td></tr>
+    {% endfor %}
+    <tr class="jumlah"><td>Total</td><td class="kanan">{{ t.total_biaya|rupiah }}</td></tr>
+  </table>
+  <p class="status-bayar">{{ BAYAR_LABEL[t.status_pembayaran]|upper }}</p>
+  <p class="terima">Terima kasih sudah mencuci di The Laundry.</p>
+</div>
+<div class="tanpa-cetak struk-aksi">
+  <button type="button" class="tombol" id="tombol-cetak">Cetak struk</button>
+  <a class="tautan" href="{{ url_for('transaksi_detail', id_transaksi=t.id_transaksi) }}">Kembali ke detail transaksi</a>
+</div>
+{% endblock %}

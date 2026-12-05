@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block judul %}Pelanggan{% endblock %}
+{% block isi %}
+{% set v = isian or edit or {} %}
+<header class="kepala"><h1>Pelanggan</h1></header>
+
+<div class="dua-kolom">
+  <form class="formulir" method="post" action="{{ url_for('pelanggan') }}">
+    <h2>{{ 'Ubah pelanggan' if edit else 'Tambah pelanggan' }}</h2>
+    {% if edit %}<input type="hidden" name="id_pelanggan" value="{{ edit.id_pelanggan }}">{% endif %}
+    <label>Nama
+      <input type="text" name="nama" value="{{ v.get('nama', '') }}" required>
+    </label>
+    <label>Nomor HP
+      <input type="tel" name="no_hp" placeholder="081234567890" value="{{ v.get('no_hp', '') }}" required>
+    </label>
+    <label>Alamat
+      <textarea name="alamat" rows="3" required>{{ v.get('alamat', '') }}</textarea>
+    </label>
+    <button class="tombol" type="submit">{{ 'Simpan perubahan' if edit else 'Simpan pelanggan' }}</button>
+    {% if edit %}<a class="tautan" href="{{ url_for('pelanggan') }}">Batal mengubah</a>{% endif %}
+  </form>
+
+  <section>
+    <h2>Daftar pelanggan</h2>
+    <form class="cari" method="get">
+      <input type="search" name="q" value="{{ kata }}" placeholder="Cari nama atau nomor HP" aria-label="Cari pelanggan">
+      <button class="tombol" type="submit">Cari</button>
+    </form>
+    <div class="gulir">
+      <table>
+        <thead><tr><th>Nama</th><th>Nomor HP</th><th>Alamat</th><th></th></tr></thead>
+        <tbody>
+          {% for p in daftar %}
+            <tr>
+              <td>{{ p.nama }}</td><td>{{ p.no_hp }}</td><td>{{ p.alamat }}</td>
+              <td class="aksi-baris">
+                <a class="tautan" href="{{ url_for('pelanggan', ubah=p.id_pelanggan) }}">Ubah</a>
+                <form method="post" action="{{ url_for('pelanggan_hapus', id_pelanggan=p.id_pelanggan) }}"
+                      data-konfirmasi="Hapus pelanggan {{ p.nama }}?">
+                  <button class="hapus-teks" type="submit">Hapus</button>
+                </form>
+              </td>
+            </tr>
+          {% else %}
+            <tr><td colspan="4" class="kosong">Tidak ada pelanggan yang cocok.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}

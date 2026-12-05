@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block judul %}Masuk{% endblock %}
+{% block kelas %}polos{% endblock %}
+{% block samping %}{% endblock %}
+{% block isi %}
+<div class="kotak-masuk">
+  <h1>The Laundry</h1>
+  <p class="rincian">Masuk dengan akun petugas untuk mengelola transaksi.</p>
+  <form class="formulir" method="post">
+    <label>Username
+      <input type="text" name="username" autocomplete="username" autofocus required>
+    </label>
+    <label>Password
+      <input type="password" name="password" autocomplete="current-password" required>
+    </label>
+    <button class="tombol" type="submit">Masuk</button>
+  </form>
+  <!-- TODO: hapus petunjuk akun contoh ini setelah tersambung ke database -->
+  <p class="petunjuk">Akun contoh: admin / admin123</p>
+</div>
+{% endblock %}

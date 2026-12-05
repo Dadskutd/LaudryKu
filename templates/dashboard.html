@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% from "_tiket.html" import tiket %}
+{% block judul %}Beranda{% endblock %}
+{% block isi %}
+<header class="kepala">
+  <h1>Cucian hari ini</h1>
+  <a class="tombol" href="{{ url_for('transaksi_baru') }}">Buat transaksi</a>
+</header>
+
+<section class="jalur" aria-label="Jumlah cucian per tahap">
+  {% for s in STATUS_URUTAN %}
+    <a class="tahap" href="{{ url_for('transaksi', saring=s) }}">
+      <span class="angka">{{ ringkasan.per_status[s] }}</span>
+      <span class="nama">{{ STATUS_LABEL[s] }}</span>
+    </a>
+  {% endfor %}
+</section>
+
+<section class="ringkas">
+  <p><strong>{{ ringkasan.dibayar|rupiah }}</strong> sudah dibayar</p>
+  <p><a href="{{ url_for('transaksi', saring='belum_lunas') }}"><strong>{{ ringkasan.belum_dibayar|rupiah }}</strong> belum dibayar</a></p>
+  <p>
+    <a href="{{ url_for('transaksi', saring='terlambat') }}"
+       class="{{ 'peringatan' if ringkasan.terlambat }}"><strong>{{ ringkasan.terlambat }}</strong> cucian terlambat</a>
+  </p>
+  <p><strong>{{ ringkasan.pelanggan }}</strong> pelanggan terdaftar</p>
+</section>
+
+<section>
+  <div class="kepala sub">
+    <h2>Transaksi terbaru</h2>
+    <a class="tautan" href="{{ url_for('transaksi') }}">Lihat semua transaksi</a>
+  </div>
+  <div class="daftar-tiket">
+    {% for t in terbaru %}{{ tiket(t) }}
+    {% else %}
+      <p class="kosong">Belum ada transaksi. Buat transaksi pertama untuk mulai mencatat cucian.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
